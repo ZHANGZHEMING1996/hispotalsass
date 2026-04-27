@@ -55,9 +55,13 @@ fi
 source .venv/bin/activate
 
 # 2. 依赖
-echo "==> 安装依赖 ..."
-pip install --upgrade pip >/dev/null
-pip install -r requirements.txt
+echo "==> 检查依赖 ..."
+if ! python -c "import fastapi, uvicorn, sqlalchemy, psycopg, pydantic_settings" >/dev/null 2>&1; then
+  echo "==> 安装依赖 ..."
+  pip install --disable-pip-version-check -r requirements.txt
+else
+  echo "==> 依赖已就绪，跳过安装"
+fi
 
 # 3. .env
 if [[ ! -f ".env" ]]; then
@@ -67,4 +71,12 @@ fi
 
 # 4. 启动
 echo "==> 启动 FastAPI ..."
-exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+if [[ "${UVICORN_RELOAD:-1}" == "1" ]]; then
+  echo "==> 开启热重载模式"
+  if uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload; then
+    exit 0
+  fi
+  echo "==> 热重载启动失败，回退到普通模式"
+fi
+
+exec uvicorn app.main:app --host 0.0.0.0 --port 8000

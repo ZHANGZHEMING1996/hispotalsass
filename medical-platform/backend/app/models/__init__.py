@@ -3,6 +3,7 @@ from app.models.department import Department
 from app.models.doctor import Doctor
 from app.models.user import User, Subscription
 from app.models.region import Region
+from app.models.province import Province
 
 __all__ = [
     "Hospital",
@@ -12,4 +13,5 @@ __all__ = [
     "User",
     "Subscription",
     "Region",
+    "Province",
 ]

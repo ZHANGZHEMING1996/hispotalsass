@@ -7,6 +7,8 @@ import { ProtectedRoute } from './auth/ProtectedRoute'
 import AppLayout from './components/AppLayout'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
+import MapHomePage from './pages/MapHomePage'
+import ProvinceHospitalsPage from './pages/ProvinceHospitalsPage'
 import HospitalDetailPage from './pages/HospitalDetailPage'
 import AdminHospitalsPage from './pages/AdminHospitalsPage'
 
@@ -49,7 +51,9 @@ export default function App() {
                   </ProtectedRoute>
                 }
               >
-                <Route path="/" element={<HomePage />} />
+                <Route path="/" element={<MapHomePage />} />
+                <Route path="/search" element={<HomePage />} />
+                <Route path="/provinces/:province" element={<ProvinceHospitalsPage />} />
                 <Route path="/hospitals/:id" element={<HospitalDetailPage />} />
                 <Route
                   path="/admin/hospitals"

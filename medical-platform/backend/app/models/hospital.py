@@ -25,6 +25,8 @@ class Hospital(Base):
     description = Column(Text)
     tags = Column(ARRAY(Text))
     rating = Column(Numeric(3, 2))
+    beds = Column(Integer)               # 床位数（迁移 002 新增）
+    founded = Column(Integer)            # 建院年份（迁移 002 新增）
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now())
 

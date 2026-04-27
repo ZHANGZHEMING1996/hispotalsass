@@ -1,7 +1,7 @@
 import { Layout, Menu, Avatar, Dropdown, Tag } from 'antd'
 import {
   UserOutlined, LogoutOutlined, HomeOutlined, SettingOutlined,
-  MedicineBoxFilled, DownOutlined,
+  MedicineBoxFilled, DownOutlined, GlobalOutlined,
 } from '@ant-design/icons'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
@@ -13,7 +13,8 @@ export default function AppLayout() {
   const location = useLocation()
 
   const items = [
-    { key: '/', icon: <HomeOutlined />, label: <Link to="/">医院查询</Link> },
+    { key: '/', icon: <GlobalOutlined />, label: <Link to="/">全国地图</Link> },
+    { key: '/search', icon: <HomeOutlined />, label: <Link to="/search">医院查询</Link> },
   ]
   if (user?.role === 'admin') {
     items.push({

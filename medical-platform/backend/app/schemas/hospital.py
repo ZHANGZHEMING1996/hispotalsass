@@ -17,6 +17,8 @@ class HospitalBase(BaseModel):
     description: Optional[str] = None
     tags: Optional[List[str]] = None
     rating: Optional[Decimal] = None
+    beds: Optional[int] = None
+    founded: Optional[int] = None
 
 
 class HospitalCreate(HospitalBase):
